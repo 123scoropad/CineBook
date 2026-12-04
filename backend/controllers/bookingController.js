@@ -74,8 +74,11 @@ const createBooking = async (req, res) => {
     }
 };
 
+
 // UPDATE booking
 const updateBooking = async (req, res) => {
+    const transaction = new sql.Transaction(await poolPromise);
+
     try {
         const { UserID, ShowtimeID, Status, TotalPrice } = req.body;
 
@@ -90,9 +93,11 @@ const updateBooking = async (req, res) => {
             });
         }
 
-        const pool = await poolPromise;
+        await transaction.begin();
 
-        const result = await pool.request()
+        const request = new sql.Request(transaction);
+
+        const result = await request
             .input('id', sql.Int, req.params.id)
             .input('UserID', sql.Int, Number(UserID))
             .input('ShowtimeID', sql.Int, Number(ShowtimeID))
@@ -109,14 +114,36 @@ const updateBooking = async (req, res) => {
             `);
 
         if (result.recordset.length === 0) {
+            await transaction.rollback();
             return res.status(404).json({ message: 'Booking not found' });
         }
 
+        if (Status.toLowerCase() === 'cancelled') {
+            await new sql.Request(transaction)
+                .input('id', sql.Int, req.params.id)
+                .query(`
+                    DELETE FROM BookingSeats
+                    WHERE BookingID = @id
+                `);
+        }
+
+        await transaction.commit();
+
         res.json(result.recordset[0]);
+
     } catch (error) {
+        if (transaction._aborted !== true) {
+            try {
+                await transaction.rollback();
+            } catch (rollbackError) {
+                console.error(rollbackError);
+            }
+        }
+
         res.status(500).json({ message: error.message });
     }
 };
+
 
 // DELETE booking
 const deleteBooking = async (req, res) => {
