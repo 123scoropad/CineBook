@@ -994,3 +994,134 @@
     display: none;
   }
 }
+/* BOOKING PANEL */
+.booking-panel {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.booking-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 14px;
+  color: #f5c451;
+  font-size: 17px;
+}
+
+.showtime-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.showtime-option {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid #393939;
+  border-radius: 8px;
+  background: #202020;
+  color: white;
+  cursor: pointer;
+}
+
+.showtime-option.active {
+  border-color: #f5c451;
+  background: rgba(245, 196, 81, 0.12);
+}
+
+.showtime-option strong {
+  color: #f5c451;
+}
+
+.booking-hall {
+  margin-top: 18px;
+  color: #aaa;
+}
+
+.seat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 12px 0;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.seat-legend span::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+  background: #555;
+}
+
+.seat-legend span:nth-child(2)::before {
+  background: #f5c451;
+}
+
+.seat-legend span:nth-child(3)::before {
+  background: #a94444;
+}
+
+.seat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #171717;
+}
+
+.seat {
+  min-width: 42px;
+  padding: 10px 6px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: #292929;
+  color: white;
+  cursor: pointer;
+}
+
+.seat:hover:not(:disabled) {
+  border-color: #f5c451;
+}
+
+.seat.selected {
+  border-color: #f5c451;
+  background: #f5c451;
+  color: #171717;
+}
+
+.seat.occupied {
+  border-color: #a94444;
+  background: #a94444;
+  color: white;
+  cursor: not-allowed;
+}
+
+.booking-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0;
+  color: #ddd;
+}
+
+.booking-summary strong {
+  color: #f5c451;
+}
+
+.booking-confirm {
+  width: 100%;
+}
+
+.booking-message {
+  margin-top: 14px;
+  color: #f5c451;
+}

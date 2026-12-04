@@ -7,7 +7,6 @@ import {
   ChevronRight,
   Play,
   Star,
-  CalendarDays,
   Menu,
   X,
   Film,
@@ -17,6 +16,7 @@ import {
   Mail,
   UserPlus,
 } from 'lucide-react';
+
 import {
   registerUser,
   loginUser,
@@ -24,6 +24,8 @@ import {
   getCurrentUser,
   logoutUser,
 } from '../services/authService';
+
+import BookingPanel from './components/BookingPanel';
 import './App.css';
 
 const genres = ['All', 'Action', 'Drama', 'Sci-Fi', 'Thriller'];
@@ -53,7 +55,6 @@ function App() {
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Authentication state
   const [user, setUser] = useState(() => getCurrentUser());
   const [authMode, setAuthMode] = useState(null);
   const [authLoading, setAuthLoading] = useState(false);
@@ -134,11 +135,13 @@ function App() {
     setAuthMode(mode);
     setAuthError('');
     setAuthSuccess('');
+
     setAuthForm({
       FullName: '',
       Email: '',
       Password: '',
     });
+
     setMobileMenuOpen(false);
   };
 
@@ -201,13 +204,21 @@ function App() {
         <div className="nav-container">
           <a href="#home" className="logo">
             <Clapperboard size={27} />
-            <span>CINE<span className="gold">BOOK</span></span>
+            <span>
+              CINE<span className="gold">BOOK</span>
+            </span>
           </a>
 
           <div className={`nav-links ${mobileMenuOpen ? 'active' : ''}`}>
-            <a href="#home" onClick={() => setMobileMenuOpen(false)}>Home</a>
-            <a href="#movies" onClick={() => setMobileMenuOpen(false)}>Movies</a>
-            <a href="#about" onClick={() => setMobileMenuOpen(false)}>About</a>
+            <a href="#home" onClick={() => setMobileMenuOpen(false)}>
+              Home
+            </a>
+            <a href="#movies" onClick={() => setMobileMenuOpen(false)}>
+              Movies
+            </a>
+            <a href="#about" onClick={() => setMobileMenuOpen(false)}>
+              About
+            </a>
           </div>
 
           <div className="nav-actions">
@@ -217,6 +228,7 @@ function App() {
                   <User size={16} />
                   {user.FullName}
                 </span>
+
                 <button className="btn-signin" onClick={handleLogout}>
                   <LogOut size={15} />
                   Logout
@@ -230,6 +242,7 @@ function App() {
                 >
                   Sign in
                 </button>
+
                 <button
                   className="btn-primary"
                   onClick={() => openAuth('register')}
@@ -287,7 +300,9 @@ function App() {
 
               <button
                 className="btn-outline btn-large"
-                onClick={() => featuredMovie && setSelectedMovie(featuredMovie)}
+                onClick={() =>
+                  featuredMovie && setSelectedMovie(featuredMovie)
+                }
               >
                 <Play size={17} /> Featured movie
               </button>
@@ -298,12 +313,16 @@ function App() {
                 <strong>{movies.length}+</strong>
                 <span>Movies</span>
               </div>
+
               <div className="stat-divider"></div>
+
               <div>
                 <strong>HD</strong>
                 <span>Experience</span>
               </div>
+
               <div className="stat-divider"></div>
+
               <div>
                 <strong>24/7</strong>
                 <span>Booking</span>
@@ -315,8 +334,14 @@ function App() {
         <section className="movies-section" id="movies">
           <div className="section-header">
             <div>
-              <div className="section-eyebrow">DISCOVER YOUR NEXT FILM</div>
-              <h2>Now showing<span className="gold">.</span></h2>
+              <div className="section-eyebrow">
+                DISCOVER YOUR NEXT FILM
+              </div>
+
+              <h2>
+                Now showing<span className="gold">.</span>
+              </h2>
+
               <p className="section-description">
                 Find something worth watching.
               </p>
@@ -324,12 +349,14 @@ function App() {
 
             <div className="search-box">
               <Search size={19} />
+
               <input
                 type="text"
                 placeholder="Search movies..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
+
               {searchQuery && (
                 <button
                   className="search-clear"
@@ -366,7 +393,9 @@ function App() {
             <div className="api-error">
               <Film size={25} />
               <p>{error}</p>
-              <span>Check whether the backend is running and try again.</span>
+              <span>
+                Check whether the backend is running and try again.
+              </span>
             </div>
           )}
 
@@ -434,7 +463,10 @@ function App() {
             <div className="empty-state">
               <Film size={35} />
               <h3>No movies found</h3>
-              <p>Try another search or select a different genre.</p>
+              <p>
+                Try another search or select a different genre.
+              </p>
+
               <button
                 className="btn-primary"
                 onClick={() => {
@@ -454,9 +486,15 @@ function App() {
           </div>
 
           <div className="booking-text">
-            <div className="section-eyebrow">YOUR NEXT MOVIE NIGHT</div>
+            <div className="section-eyebrow">
+              YOUR NEXT MOVIE NIGHT
+            </div>
+
             <h2>Ready for the big screen?</h2>
-            <p>Discover movies and get ready for your next cinema experience.</p>
+
+            <p>
+              Discover movies and get ready for your next cinema experience.
+            </p>
           </div>
 
           <a href="#movies" className="btn-primary btn-large">
@@ -469,7 +507,9 @@ function App() {
         <div className="footer-content">
           <a href="#home" className="logo">
             <Clapperboard size={25} />
-            <span>CINE<span className="gold">BOOK</span></span>
+            <span>
+              CINE<span className="gold">BOOK</span>
+            </span>
           </a>
 
           <p>Your cinema experience, reimagined.</p>
@@ -508,7 +548,10 @@ function App() {
             />
 
             <div className="modal-content">
-              <div className="section-eyebrow">MOVIE DETAILS</div>
+              <div className="section-eyebrow">
+                MOVIE DETAILS
+              </div>
+
               <h2>{selectedMovie.Title}</h2>
 
               <div className="modal-meta">
@@ -526,15 +569,14 @@ function App() {
                   'Discover this movie and get ready for an unforgettable cinema experience.'}
               </p>
 
-              <button
-                className="btn-primary btn-large modal-book-btn"
-                onClick={() =>
-                  alert('Booking functionality will be implemented next.')
-                }
-              >
-                <CalendarDays size={18} />
-                Book tickets
-              </button>
+              <BookingPanel
+                movie={selectedMovie}
+                user={user}
+                onLogin={() => {
+                  setSelectedMovie(null);
+                  openAuth('login');
+                }}
+              />
             </div>
           </div>
         </div>
@@ -558,10 +600,14 @@ function App() {
               <Clapperboard size={32} />
             </div>
 
-            <div className="section-eyebrow">WELCOME TO CINEBOOK</div>
+            <div className="section-eyebrow">
+              WELCOME TO CINEBOOK
+            </div>
 
             <h2>
-              {authMode === 'login' ? 'Welcome back.' : 'Create your account.'}
+              {authMode === 'login'
+                ? 'Welcome back.'
+                : 'Create your account.'}
             </h2>
 
             <p className="auth-description">
@@ -574,8 +620,10 @@ function App() {
               {authMode === 'register' && (
                 <label className="auth-field">
                   <span>Full name</span>
+
                   <div className="auth-input-wrapper">
                     <User size={18} />
+
                     <input
                       type="text"
                       name="FullName"
@@ -591,8 +639,10 @@ function App() {
 
               <label className="auth-field">
                 <span>Email address</span>
+
                 <div className="auth-input-wrapper">
                   <Mail size={18} />
+
                   <input
                     type="email"
                     name="Email"
@@ -606,8 +656,10 @@ function App() {
 
               <label className="auth-field">
                 <span>Password</span>
+
                 <div className="auth-input-wrapper">
                   <Lock size={18} />
+
                   <input
                     type="password"
                     name="Password"
@@ -639,7 +691,9 @@ function App() {
                     ? 'Sign in'
                     : 'Create account'}
 
-                {authMode === 'register' && <UserPlus size={17} />}
+                {authMode === 'register' && (
+                  <UserPlus size={17} />
+                )}
               </button>
             </form>
 
